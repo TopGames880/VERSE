@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="VERSE — One platform. Unlimited possibilities.">
+  <title>VERSE — Enter Your Universe</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <header class="navbar">
+    <a href="#home" class="logo">VER<span>SE</span></a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#explore">Explore</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <a href="#explore" class="nav-button">Explore VERSE ↗</a>
+
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Toggle navigation" aria-expanded="false">
+      ☰
+    </button>
+  </header>
+
+  <main>
+
+    <section class="hero" id="home">
+      <div class="hero-glow"></div>
+
+      <div class="hero-content">
+        <div class="status">
+          <span class="status-dot"></span>
+          WELCOME TO A NEW DIGITAL UNIVERSE
+        </div>
+
+        <h1>
+          ONE PLATFORM.<br>
+          <span>UNLIMITED</span><br>
+          POSSIBILITIES.
+        </h1>
+
+        <p>
+          Discover games, explore AI, watch videos,
+          create 3D models and build your own digital world.
+          Everything starts here.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#explore" class="primary-button">
+            Explore the Universe →
+          </a>
+          <a href="#about" class="secondary-button">
+            Discover VERSE
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <strong>06</strong>
+            <small>UNIVERSES</small>
+          </div>
+          <div>
+            <strong>∞</strong>
+            <small>POSSIBILITIES</small>
+          </div>
+          <div>
+            <strong>01</strong>
+            <small>PLATFORM</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-decoration">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="core">V</div>
+      </div>
+    </section>
+
+    <section class="explore-section" id="explore">
+
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">DISCOVER WHAT'S POSSIBLE</span>
+          <h2>Explore <span>VERSE</span></h2>
+          <p>Choose your next destination.</p>
+        </div>
+
+        <div class="search-box">
+          <span>⌕</span>
+          <input type="search" id="searchInput"
+            placeholder="Search universes..." aria-label="Search universes">
+        </div>
+      </div>
+
+      <div class="universe-grid" id="universeGrid">
+
+        <article class="universe-card" data-name="VideoVerse videos streaming">
+          <div class="card-icon video-icon">▶</div>
+          <span class="card-number">01 / MEDIA</span>
+          <h3>VideoVerse</h3>
+          <p>Discover videos, creators and exciting content from around the world.</p>
+          <a href="#coming-soon" class="card-link">Explore Videos ↗</a>
+        </article>
+
+        <article class="universe-card" data-name="GameVerse games gaming store">
+          <div class="card-icon game-icon">🎮</div>
+          <span class="card-number">02 / GAMING</span>
+          <h3>GameVerse</h3>
+          <p>Explore games, discover new worlds and find your next adventure.</p>
+          <a href="#coming-soon" class="card-link">Explore Games ↗</a>
+        </article>
+
+        <article class="universe-card" data-name="ModelVerse 3d models assets">
+          <div class="card-icon model-icon">◇</div>
+          <span class="card-number">03 / CREATION</span>
+          <h3>ModelVerse</h3>
+          <p>Discover 3D models, creative assets and digital creations.</p>
+          <a href="#coming-soon" class="card-link">Explore Models ↗</a>
+        </article>
+
+        <article class="universe-card" data-name="AIVerse artificial intelligence tools">
+          <div class="card-icon ai-icon">✳</div>
+          <span class="card-number">04 / INTELLIGENCE</span>
+          <h3>AIVerse</h3>
+          <p>Discover AI tools and explore the future of intelligent technology.</p>
+          <a href="#coming-soon" class="card-link">Explore AI ↗</a>
+        </article>
+
+        <article class="universe-card" data-name="DevVerse development programming coding">
+          <div class="card-icon dev-icon">&lt;/&gt;</div>
+          <span class="card-number">05 / DEVELOPMENT</span>
+          <h3>DevVerse</h3>
+          <p>Build projects, explore developer tools and bring ideas to life.</p>
+          <a href="#coming-soon" class="card-link">Explore Development ↗</a>
+        </article>
+
+        <article class="universe-card" data-name="Community people discussions">
+          <div class="card-icon community-icon">◎</div>
+          <span class="card-number">06 / SOCIAL</span>
+          <h3>Community</h3>
+          <p>Connect with creators, share ideas and discover new people.</p>
+          <a href="#coming-soon" class="card-link">Explore Community ↗</a>
+        </article>
+
+      </div>
+
+      <p class="no-results" id="noResults" hidden>
+        No universes found. Try another search.
+      </p>
+    </section>
+
+    <section class="about-section" id="about">
+      <span class="eyebrow">THE IDEA BEHIND VERSE</span>
+      <h2>Your digital world.<br><span>All in one place.</span></h2>
+      <p>
+        VERSE is designed to bring technology, creativity,
+        entertainment and discovery together in one platform.
+      </p>
+      <a href="#home" class="primary-button">Back to the top ↑</a>
+    </section>
+
+    <section class="coming-section" id="coming-soon">
+      <h2>Something is <span>coming.</span></h2>
+      <p>The VERSE universes are under development.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <a href="#home" class="logo">VER<span>SE</span></a>
+    <p>© 2026 VERSE. Built for unlimited possibilities.</p>
+    <span class="footer-status">
+      <span class="status-dot"></span> SYSTEM ONLINE
+    </span>
+  </footer>
+
+</body>
+</html>
