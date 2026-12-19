@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VERSE | Profile</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    body {
+      background: #05080e;
+      color: white;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      margin: 0;
+    }
+    header {
+      padding: 20px;
+      border-bottom: 1px solid #263d55;
+    }
+    main {
+      max-width: 650px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+    .profile {
+      background: #101927;
+      border: 1px solid #39a9ff;
+      border-radius: 16px;
+      padding: 25px;
+    }
+    button {
+      background: #39a9ff;
+      color: #05080e;
+      border: 0;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    a { color: #39a9ff; }
+    #status { color: #39a9ff; }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>VERSE</h2>
+    <a href="../index.html">Home</a>
+  </header>
+
+  <main>
+    <section class="profile">
+      <h1>My Profile</h1>
+      <h2 id="username">Loading...</h2>
+      <p id="email"></p>
+      <p id="status">Loading account...</p>
+
+      <button id="logout">LOG OUT</button>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../supabase.js"></script>
+
+  <script>
+    async function loadProfile() {
+      const { data: { user }, error } =
+        await supabaseClient.auth.getUser();
+
+      if (error || !user) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      document.getElementById("email").textContent =
+        user.email || "";
+
+      const { data: profile, error: profileError } =
+        await supabaseClient
+          .from("profiles")
+          .select("username")
+          .eq("id", user.id)
+          .maybeSingle();
+
+      document.getElementById("username").textContent =
+        profile?.username || user.user_metadata?.username || "VERSE User";
+
+      document.getElementById("status").textContent =
+        profileError
+          ? "Profile information could not be loaded."
+          : "Your account is active.";
+    }
+
+    document.getElementById("logout").addEventListener(
+      "click", async () => {
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) {
+          document.getElementById("status").textContent =
+            error.message;
+          return;
+        }
+
+        window.location.href = "login.html";
+      }
+    );
+
+    loadProfile();
+  </script>
+</body>
+</html>
